@@ -38,10 +38,10 @@ sha2 = { version = "^0.11", default-features = false, features = ["oid"] }
 signature = { version = "^3", default-features = false }
 x25519-dalek = { version = "^3", default-features = false, features = ["static_secrets"] }
 
-[target.'cfg(not(target_os = "none"))'.dependencies]
+[target.'cfg(not(any(target_os = "none", target_os = "uefi")))'.dependencies]
 ekostd = { version = "^0.2.10", default-features = false }
 
-[target.'cfg(target_os = "none")'.dependencies]
+[target.'cfg(any(target_os = "none", target_os = "uefi"))'.dependencies]
 libc-rs = { version = "^0.2.5" }
 
 [dev-dependencies]

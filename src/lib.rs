@@ -52,11 +52,11 @@ pub fn provider_with_rsa_pss() -> CryptoProvider {
 
 impl SecureRandom for Provider {
     fn fill(&self, bytes: &mut [u8]) -> Result<(), GetRandomFailed> {
-        #[cfg(target_os = "none")]
+        #[cfg(any(target_os = "none", target_os = "uefi"))]
         {
             libc_rs::rand::fill_random(bytes).map_err(|_| GetRandomFailed)
         }
-        #[cfg(not(target_os = "none"))]
+        #[cfg(not(any(target_os = "none", target_os = "uefi")))]
         {
             let mut file = eko::file::File::open("/dev/urandom").map_err(|_| GetRandomFailed)?;
             let mut offset = 0;
